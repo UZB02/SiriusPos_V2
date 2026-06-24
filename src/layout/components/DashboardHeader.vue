@@ -144,42 +144,46 @@ const isReloading = ref(false)
 const notificationStore = useNotificationStore()
 
 // PWA Install State & Event Handlers
-const installPromptEvent = ref(null)
 const showInstallBtn = ref(false)
 
-const handleBeforeInstallPrompt = (e) => {
-  e.preventDefault()
-  installPromptEvent.value = e
-  showInstallBtn.value = true
+const checkInstallPrompt = () => {
+  if (window.deferredInstallPrompt) {
+    showInstallBtn.value = true
+  }
 }
 
 const handleAppInstalled = () => {
   showInstallBtn.value = false
-  installPromptEvent.value = null
 }
 
 onMounted(() => {
-  window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
-  window.addEventListener('appinstalled', handleAppInstalled)
+  // Avvalroq hodisa ushlangan bo'lsa darhol tekshirish
+  checkInstallPrompt()
   
-  // check if app is running in standalone mode (already installed & opened as App)
+  // Keyinchalik keladigan hodisalar uchun listenerlar
+  window.addEventListener('pwa-install-ready', checkInstallPrompt)
+  window.addEventListener('pwa-installed', handleAppInstalled)
+  
+  // Agar ilova allaqachon standalone rejimda ochilgan bo'lsa yashirish
   if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
     showInstallBtn.value = false
   }
 })
 
 onUnmounted(() => {
-  window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
-  window.removeEventListener('appinstalled', handleAppInstalled)
+  window.removeEventListener('pwa-install-ready', checkInstallPrompt)
+  window.removeEventListener('pwa-installed', handleAppInstalled)
 })
 
 const triggerInstall = async () => {
-  if (!installPromptEvent.value) return
-  installPromptEvent.value.prompt()
-  const { outcome } = await installPromptEvent.value.userChoice
+  const promptEvent = window.deferredInstallPrompt
+  if (!promptEvent) return
+  
+  promptEvent.prompt()
+  const { outcome } = await promptEvent.userChoice
   if (outcome === 'accepted') {
     showInstallBtn.value = false
-    installPromptEvent.value = null
+    window.deferredInstallPrompt = null
   }
 }
 
