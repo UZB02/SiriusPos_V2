@@ -86,10 +86,30 @@
               </span>
             </div>
             <!-- Line 2: Price -->
-            <div class="mt-0.5">
-              <span class="text-[13px] font-black text-emerald-500 font-outfit whitespace-nowrap">
-                {{ settingsStore.formatPrice(item.sale_price || item.price || 0, item.currency_code) }}
-              </span>
+            <div class="mt-0.5 flex items-center gap-1.5">
+              <div class="relative flex items-center group/price">
+                <input
+                  type="number"
+                  :value="item.sale_price"
+                  :max="!settingsStore.allowPriceMarkup ? item.original_sale_price : undefined"
+                  @focus="(e) => e.target.select()"
+                  @change="(e) => {
+                    let val = parseFloat(e.target.value);
+                    if (val >= 0) {
+                      $emit('update-item-price', item.cartItemId, val);
+                    } else {
+                      e.target.value = item.sale_price;
+                    }
+                  }"
+                  class="w-[76px] sm:w-[90px] text-[13px] font-black text-emerald-500 font-outfit bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800/80 rounded px-1.5 py-0.5 text-center focus:outline-none focus:ring-1 focus:ring-emerald-500/50 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                />
+                <span v-if="item.sale_price > item.original_sale_price" class="absolute -top-1.5 -right-1.5 w-4.5 h-4.5 bg-emerald-500 text-white rounded-full flex items-center justify-center text-[9px] shadow-md border border-white dark:border-slate-950 animate-bounce" title="Narx oshirilgan (Markup)">
+                  <i class="pi pi-arrow-up text-[7px] font-black" />
+                </span>
+                <span class="text-[10px] font-black text-slate-400 dark:text-slate-600 font-outfit uppercase ml-1">
+                  {{ item.currency_code || settingsStore.currency }}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -170,6 +190,7 @@ defineEmits([
   'update:selectedCustomer', 
   'update-discount',
   'update-item-discount',
+  'update-item-price',
   'new-order',
   'switch-order',
   'remove-order'
