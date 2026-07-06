@@ -117,6 +117,7 @@
     "print": "Чоп этиш",
     "general": "Умумий",
     "clear": "Тозалаш",
+    "clear_all": "Тозалаш",
     "required": "Мажбурий",
     "remove": "Олиб ташлаш",
     "quantity": "Миқдор",
@@ -1998,7 +1999,12 @@
     "counted_cash_in_register": "Кассада саналган пул",
     "shift_will_close_without_count": "Смена нақд санашсиз ёпилади",
     "discrepancy_reason": "Касса фарқи сабаби",
-    "enter_discrepancy_reason": "Фарқ нима сабабдан келиб чиққанини батафсил ёзинг..."
+    "enter_discrepancy_reason": "Фарқ нима сабабдан келиб чиққанини батафсил ёзинг...",
+    "price": "Нарх",
+    "qty": "Сони",
+    "markup": "Оширилди",
+    "zero_price_warning": "Саватчада нархи <span class='text-rose-500 font-bold'>0</span> бўлган маҳсулотлар мавжуд. Тўловни давом эттирмоқчимисиз?",
+    "proceed": "Давом этиш"
   },
   "dashboard": {
     "center_title": "Бошқарув Маркази",

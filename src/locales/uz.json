@@ -117,6 +117,7 @@
     "print": "Chop etish",
     "general": "Umumiy",
     "clear": "Tozalash",
+    "clear_all": "Tozalash",
     "required": "Majburiy",
     "remove": "Olib tashlash",
     "quantity": "Miqdor",
@@ -2000,7 +2001,12 @@
     "counted_cash_in_register": "Kassada sanalgan pul",
     "shift_will_close_without_count": "Smena naqd sanashsiz yopiladi",
     "discrepancy_reason": "Kassa farqi sababi",
-    "enter_discrepancy_reason": "Farq nima sababdan kelib chiqqanini batafsil yozing..."
+    "enter_discrepancy_reason": "Farq nima sababdan kelib chiqqanini batafsil yozing...",
+    "price": "Narx",
+    "qty": "Soni",
+    "markup": "Oshirildi",
+    "zero_price_warning": "Savatchada narxi <span class='text-rose-500 font-bold'>0</span> bo'lgan mahsulotlar mavjud. To'lovni davom ettirmoqchimisiz?",
+    "proceed": "Davom etish"
   },
   "dashboard": {
     "center_title": "Boshqaruv Markazi",

@@ -72,10 +72,19 @@
                 <span v-if="paymentType === 'debt'" class="text-rose-400 ml-1">({{ $t('common.required') }})</span>
                 <span v-else class="text-slate-300 dark:text-slate-700 ml-1">({{ $t('common.optional') }})</span>
               </label>
-              <button v-if="selectedCustomer" @click="$emit('update:selected-customer', null)"
-                class="text-[11px] font-black text-slate-400 hover:text-slate-500 tracking-widest transition-colors">
-                {{ $t('common.remove') }}
-              </button>
+              <div class="flex items-center gap-3">
+                <button
+                  type="button"
+                  @click="openAddCustomer"
+                  class="text-[11px] font-black text-emerald-500 hover:text-emerald-600 tracking-widest transition-colors flex items-center gap-1 cursor-pointer border-none bg-transparent"
+                >
+                  <i class="pi pi-plus-circle" /> {{ $t('common.add') || 'Qo\'shish' }}
+                </button>
+                <button v-if="selectedCustomer" @click="$emit('update:selected-customer', null)"
+                  class="text-[11px] font-black text-slate-400 hover:text-slate-500 tracking-widest transition-colors">
+                  {{ $t('common.remove') }}
+                </button>
+              </div>
             </div>
             <div class="relative">
               <i class="pi pi-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-700 z-10 text-xs" />
@@ -296,6 +305,16 @@
         </div>
       </div>
     </Transition>
+
+    <CustomerDialog
+      v-model:visible="customerDialogVisible"
+      :customer="newCustomer"
+      :groups="customerGroups"
+      :saving="customerSaving"
+      :submitted="customerSubmitted"
+      @save="handleSaveCustomer"
+      @hide="closeAddCustomer"
+    />
   </Teleport>
 </template>
 
@@ -304,6 +323,8 @@ import { useCheckout } from '@/composables/useCheckout'
 import { useSettingsStore } from '@/store/settings'
 import InputNumber from 'primevue/inputnumber'
 import Select from 'primevue/select'
+import CustomerDialog from '@/views/Customers/components/CustomerDialog.vue'
+import { useQuickCustomer } from '@/views/Pos/composables/useQuickCustomer'
 
 const settingsStore = useSettingsStore()
 
@@ -317,7 +338,17 @@ const props = defineProps({
   loading: Boolean
 })
 
-const emit = defineEmits(['update:visible', 'update:selected-customer', 'search-customers', 'confirm'])
+const emit = defineEmits(['update:visible', 'update:selected-customer', 'search-customers', 'confirm', 'customer-added'])
+
+const {
+  customerDialogVisible,
+  customerSaving,
+  customerSubmitted,
+  newCustomer,
+  openAddCustomer,
+  closeAddCustomer,
+  handleSaveCustomer
+} = useQuickCustomer(emit)
 
 const { 
   paymentType, 
