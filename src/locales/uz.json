@@ -1108,6 +1108,24 @@
       "inventory": "Inventar",
       "image_tip": "Tavsiya: kvadrat yoki 16:9 o'lchamdagi yuqori sifatli surat. Max hajm: 5mb"
     },
+    "initial_stock": {
+      "title": "Boshlang'ich qoldiq",
+      "hint": "Ixtiyoriy — mahsulot bilan birga kirim qilish",
+      "quantity": "Miqdor",
+      "quantity_unit": "dona",
+      "unit_cost": "Birlik tannarxi",
+      "location_type": "Joy turi",
+      "type_branch": "Filial",
+      "type_warehouse": "Ombor",
+      "location": "Joy (filial / ombor)",
+      "location_default": "Asosiy filial (default)",
+      "location_hint": "Bo'sh qolsa — avtomatik \"Asosiy filial\"ga yoziladi",
+      "supplier": "Yetkazib beruvchi",
+      "supplier_placeholder": "Yetkazib beruvchi tanlang...",
+      "supplier_debt_hint": "Tanlangan yetkazib beruvchiga qarz avtomatik yoziladi",
+      "tur_warning": "Turli (razmer/rang) mahsulotda boshlang'ich qoldiq qo'llab-quvvatlanmaydi. Avval mahsulotni yarating, so'ng turlarni va har turga alohida kirim qiling.",
+      "info_atomic": "Miqdor kiritilsa — mahsulot va kirim bir vaqtda, bitta atomik amalda saqlanadi. Agar joy noto'g'ri bo'lsa, mahsulot ham yaratilmaydi."
+    },
     "promotions": {
       "title": "Aksiyalar Boshqaruvi",
       "marketing": "Marketing",
@@ -1781,6 +1799,8 @@
     "import_created": "Qo'shildi",
     "import_updated": "Yangilandi",
     "import_skipped": "O'tkazib yuborildi",
+    "import_turs_created": "Turlar qo'shildi",
+    "import_stock_added": "Kirimlar qilingan",
     "import_errors": "Xatoliklar",
     "import_row": "Qator",
     "import_reason": "Sabab",

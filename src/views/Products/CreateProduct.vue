@@ -1,6 +1,6 @@
 <template>
   <!-- Responsive wrapper -->
-  <div class="lg:h-[calc(100vh-4rem)] flex flex-col p-4 md:p-5 lg:p-6 lg:pt-2 lg:overflow-hidden min-h-screen lg:min-h-0 pb-[88px] lg:pb-0 relative">
+  <div class="flex flex-col p-4 md:p-5 lg:p-6 lg:pt-2 min-h-screen pb-[88px] lg:pb-6 relative">
     
     <!-- Compact Sticky Header -->
     <ProductFormHeader 
@@ -12,7 +12,7 @@
     />
 
     <!-- Main Content Area -->
-    <div class="flex-1 min-h-0 overflow-y-auto lg:overflow-visible custom-scrollbar-hidden">
+    <div class="flex-1">
       <!-- Loading State -->
       <div v-if="loading" class="h-64 lg:h-full flex flex-col items-center justify-center gap-4">
         <div class="relative w-12 h-12">
@@ -58,6 +58,15 @@
             />
           </div>
         </div>
+
+        <!-- Row 2: Initial Stock (faqat yangi mahsulotda) -->
+        <div v-if="!isEdit" class="lg:col-span-12">
+          <InitialStockCard
+            v-model="product.initialStock"
+            :hasTur="product.has_tur"
+            :submitted="submitted"
+          />
+        </div>
       </div>
     </div>
 
@@ -85,6 +94,7 @@ import ProductFormHeader from './components/form/ProductFormHeader.vue'
 import GeneralInfoCard from './components/form/GeneralInfoCard.vue'
 import PricingInventoryCard from './components/form/PricingInventoryCard.vue'
 import ImageUploadCard from './components/form/ImageUploadCard.vue'
+import InitialStockCard from './components/form/InitialStockCard.vue'
 
 const {
   loading,

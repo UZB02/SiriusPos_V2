@@ -87,7 +87,7 @@
                     ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400' 
                     : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'"
                 >
-                  {{ item.quantity }} <span class="ml-1 opacity-60 font-medium">{{ $t('common.pcs') || 'dona' }}</span>
+                  {{ item.quantity }} <span class="ml-1 opacity-60 font-medium">{{ item.unit || $t('common.pcs') || 'dona' }}</span>
                 </span>
               </td>
               <td class="px-4 py-2 text-right">
@@ -171,7 +171,7 @@
               <div class="mt-1.5 flex flex-wrap gap-1.5">
                  <TurBadge :tur-name="item.tur_name" :tur-color="item.tur_color" />
                  <span class="px-1.5 py-0.5 rounded-md font-bold text-[9px] uppercase tracking-widest" :class="settingsStore.isLowStockEnabled && item.quantity <= settingsStore.lowStockThreshold ? 'bg-rose-500/10 text-rose-600' : 'bg-emerald-500/10 text-emerald-600'">
-                   {{ item.quantity }} dona
+                   {{ item.quantity }} {{ item.unit || $t('common.pcs') || 'dona' }}
                  </span>
               </div>
             </div>

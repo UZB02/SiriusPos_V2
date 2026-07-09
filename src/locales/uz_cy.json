@@ -1082,6 +1082,24 @@
       "inventory": "Инвентар",
       "image_tip": "Тавсия: квадрат ёки 16:9 ўлчамдаги юқори сифатли сурат. Max ҳажм: 5мб"
     },
+    "initial_stock": {
+      "title": "Бошланғич қолдиқ",
+      "hint": "Ихтиёрий — маҳсулот билан бирга кирим қилиш",
+      "quantity": "Миқдор",
+      "quantity_unit": "дона",
+      "unit_cost": "Бирлик таннархи",
+      "location_type": "Жой тури",
+      "type_branch": "Филиал",
+      "type_warehouse": "Омбор",
+      "location": "Жой (филиал / омбор)",
+      "location_default": "Асосий филиал (default)",
+      "location_hint": "Бўш қолса — автоматик \"Асосий филиал\"га ёзилади",
+      "supplier": "Yetkazib beruvchi",
+      "supplier_placeholder": "Yetkazib beruvchini tanlang...",
+      "supplier_debt_hint": "Танланган таъминотчига қарз автоматик ёзилади",
+      "tur_warning": "Турли (ўлчам/ранг) маҳсулотда бошланғич қолдиқ қўлlab-қувватlanmaydi. Avval mahsulotni yarating, so'ng turlarni va har turga alohida kirim qiling.",
+      "info_atomic": "Миқдор киритилса — маҳсулот ва кирим бир вақтда, битта атомик амалда сақланади. Агар жой нотўғри бўлса, маҳсулот ҳам яратилмайди."
+    },
     "promotions": {
       "title": "Акциялар Бошқаруви",
       "marketing": "Маркетинг",
@@ -1770,6 +1788,8 @@
     "import_created": "Қўшилди",
     "import_updated": "Янгиланди",
     "import_skipped": "Ўтказиб юборилди",
+    "import_turs_created": "Турлар қўшилди",
+    "import_stock_added": "Киримлар қилинган",
     "import_errors": "Хатоликлар",
     "import_row": "Қатор",
     "import_reason": "Сабаб",

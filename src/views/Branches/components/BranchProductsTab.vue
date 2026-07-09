@@ -90,7 +90,7 @@
                     class="inline-flex items-center px-1.5 py-0.5 rounded-md font-bold"
                     :class="product.quantity > 10 ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400'"
                   >
-                    {{ product.quantity }} <span class="ml-1 opacity-60 font-medium">{{ $t('common.pcs') || 'dona' }}</span>
+                    {{ product.quantity }} <span class="ml-1 opacity-60 font-medium">{{ product.unit || $t('common.pcs') || 'dona' }}</span>
                   </span>
                 </td>
                 <td class="px-4 py-2 text-right">
@@ -175,7 +175,7 @@
                   class="inline-flex items-center px-2 py-0.5 rounded-lg font-bold text-[13px]"
                   :class="product.quantity > 10 ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/10 text-rose-600 dark:text-rose-400'"
                 >
-                  {{ product.quantity }} <span class="ml-1 opacity-60 font-medium text-[10px]">{{ $t('common.pcs') || 'dona' }}</span>
+                  {{ product.quantity }} <span class="ml-1 opacity-60 font-medium text-[10px]">{{ product.unit || $t('common.pcs') || 'dona' }}</span>
                 </span>
               </div>
             </div>
