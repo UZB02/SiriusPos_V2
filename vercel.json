@@ -28,10 +28,6 @@
   ],
   "rewrites": [
     {
-      "source": "/api/:path*",
-      "destination": "https://staging.siriuspos.uz:8443/api/:path*"
-    },
-    {
       "source": "/:path*",
       "destination": "/index.html"
     }
