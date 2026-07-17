@@ -272,6 +272,7 @@ import Dialog from 'primevue/dialog'
 import { useSettingsStore } from '@/store/settings'
 import TurBadge from '@/components/common/TurBadge.vue'
 import TablePagination from '@/components/TablePagination.vue'
+import { useBarcodePrint } from '@/composables/useBarcodePrint'
 
 const props = defineProps({
   products: Array
@@ -280,6 +281,7 @@ const props = defineProps({
 const emit = defineEmits(['create-wastage'])
 
 const settingsStore = useSettingsStore()
+const { printBarcode: doPrintBarcode } = useBarcodePrint()
 const barcodeVisible = ref(false)
 const selectedProduct = ref(null)
 const searchQuery = ref('')
@@ -341,42 +343,7 @@ const downloadBarcode = async () => {
 }
 
 const printBarcode = (product) => {
-  if (!product) return
-  const printWindow = window.open('', '_blank')
-  const barcodeImgUrl = product.barcode_image_url
-
-  printWindow.document.write(`
-    <html>
-      <head>
-        <title>Shtrix-kod</title>
-        <style>
-          body {
-            margin: 0;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            background-color: #fff;
-          }
-          img {
-            max-width: 100%;
-            max-height: 100vh;
-            object-fit: contain;
-          }
-        </style>
-      </head>
-      <body>
-        <img src="\${barcodeImgUrl}" />
-        <script>
-          window.onload = function() {
-            window.print();
-            setTimeout(function() { window.close(); }, 500);
-          }
-        <\/script>
-      </body>
-    </html>
-  `)
-  printWindow.document.close()
+  if (!product?.barcode_image_url) return
+  doPrintBarcode(product.barcode_image_url)
 }
 </script>
