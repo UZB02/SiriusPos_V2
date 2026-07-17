@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "build:electron:renderer": "vite build --config vite.config.electron.js",
     "electron:dev": "npm run build:electron:renderer && electron .",
-    "electron:pack": "npm run build:electron:renderer && electron-builder"
+    "electron:pack": "npm run build:electron:renderer && electron-builder",
+    "electron:publish": "npm run build:electron:renderer && electron-builder --publish always"
   },
   "dependencies": {
     "@primevue/themes": "^4.5.4",

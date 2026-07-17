@@ -20,3 +20,4 @@ publish:
   - provider: github
     owner: UZB02
     repo: SiriusPos_V2
+    releaseType: release # darhol nashr (draft emas) — auto-update shu zahoti ishlaydi
