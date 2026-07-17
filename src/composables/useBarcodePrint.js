@@ -54,14 +54,29 @@ export function useBarcodePrint() {
   //    markazlaydi va die-cut gap'ni SIZE/GAP orqali hal qiladi. ──
   const DOTS_PER_MM = 8 // XP-T361U = 203 dpi ≈ 8 nuqta/mm (TSPL sinovi tasdiqladi)
 
-  const loadImage = (url) =>
-    new Promise((resolve, reject) => {
-      const img = new Image()
-      img.crossOrigin = 'anonymous'
-      img.onload = () => resolve(img)
-      img.onerror = reject
-      img.src = url
-    })
+  // Rasmni har qanday manbadan (blob:, data:, http:) blob orqali yuklaymiz.
+  // Shunda canvas hech qachon "tainted" bo'lmaydi (CORS) va getImageData ishlaydi —
+  // turlar barcode'i remote URL bo'lsa ham TSPL BITMAP kafolatli chiqadi.
+  const loadImage = async (url) => {
+    let objectUrl = null
+    try {
+      const blob = await (await fetch(url)).blob()
+      objectUrl = URL.createObjectURL(blob)
+    } catch {
+      objectUrl = null // fetch bo'lmasa (masalan auth) — to'g'ridan-to'g'ri sinaymiz
+    }
+    const src = objectUrl || url
+    try {
+      return await new Promise((resolve, reject) => {
+        const img = new Image()
+        img.onload = () => resolve(img)
+        img.onerror = reject
+        img.src = src
+      })
+    } finally {
+      if (objectUrl) setTimeout(() => URL.revokeObjectURL(objectUrl), 0)
+    }
+  }
 
   const buildLabelTspl = async (imgUrl, wMm, hMm, orient, gapMm, copies) => {
     const img = await loadImage(imgUrl)
